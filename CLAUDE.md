@@ -2,13 +2,14 @@
 
 This project holds research and a team of Claude Code agents that advise a consultant building a **local couponing and family meal-plan website for busy parents**. Each week the site would turn grocery deals, BOGOs and coupons at a family's own stores into cheap, kid-friendly breakfast, lunch and dinner plans and a shopping list.
 
-There's no application code yet. The project is:
+There's no application code for the product yet. The project is:
 - `docs/` — research (start at `docs/README.md`), the team roster (`docs/expert-roster.md`) and example prompts (`docs/how-to-talk-to-your-experts.md`)
 - `.claude/agents/` — 29 agents: 27 experts, the orchestrator and the meta agent
 - `.claude/skills/` — 39 shared skills; each agent preloads the ones it uses through `skills:` in its frontmatter
 - `knowledge/<agent-name>/` — one folder per agent for role-specific documents; each agent reads its folder before answering every question
 - `sdk/` — a Node.js Claude Agent SDK script that asks Rosa (couponing strategist) one question from the command line (`sdk/README.md`)
 - `exports/` — Rosa packaged as a claude.ai skill zip
+- `web/` — a React web app for chatting with any agent or the whole team (through the orchestrator), deployed on Netlify with the Claude API called from a Netlify Function; `netlify.toml` at the root builds it (`web/README.md`)
 
 ## How to use the team
 

@@ -1,0 +1,23 @@
+# Netlify settings for the Experts21 web app (web/). Netlify reads this file, so no
+# build settings are needed in the Netlify UI. Paths below are relative to `base`.
+
+[build]
+  base = "web"
+  command = "npm run build"   # runs scripts/build-agents.mjs (reads .claude/, knowledge/, docs/) then vite build
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+# Basic security headers for the page.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Frame-Options = "DENY"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Robots-Tag = "noindex"

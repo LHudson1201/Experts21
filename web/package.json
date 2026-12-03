@@ -1,0 +1,27 @@
+{
+  "name": "experts21-web",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Chat with the Experts21 advisory team. React front end, Claude API calls in a Netlify Function.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "gen": "node scripts/build-agents.mjs",
+    "predev": "npm run gen",
+    "dev": "vite",
+    "prebuild": "npm run gen",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-markdown": "^10.1.0",
+    "remark-gfm": "^4.0.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

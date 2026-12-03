@@ -1,0 +1,31 @@
+# Final-price & cost-per-serving math
+
+
+## Order of operations
+```
+Regular price
+ − sale / BOGO (per bogo_mode and quantity)
+ − store coupon (if policy allows)
+ − manufacturer coupon (max 1 per item)
+ = register price
+ − cashback apps (Ibotta, Fetch, Checkout 51)
+ − card rewards (e.g. Target Circle Card 5%)
+ = final net price
+unit_price  = final / size (per lb, oz, count)
+per_serving = final × (amount used / package size) / servings
+savings_pct = 1 − final / regular
+```
+
+## Rules
+- BOGO: for a true BOGO, price per item = price/2 only if both are bought; half-price BOGO = price × 0.5 each.
+- Coupons can't make a price negative unless the store allows overage (assume not).
+- Percent-off coupons apply to the price at that step.
+- Tax: show pre-tax; note that some states tax the pre-coupon price on manufacturer coupons.
+- Cost per serving uses only the portion of a package the recipe uses; pantry staples (salt, pepper, oil, spices) are excluded and the exclusion is stated.
+- Round money to cents only at the end; show the steps.
+
+## Targets (from doc 07, proposed)
+Breakfast ≤ $1.00/serving · Lunch ≤ $1.75 · Dinner ≤ $2.50 · Snacks ≤ $0.75/day · Day ≤ $6.00/person. USDA Thrifty plan family of 4 ≈ $1,018/month (~$235/week, mid-2026, secondary source).
+
+## Output
+Show the stack line by line, the final price, the unit price and the per-serving cost, and label every input as Verified / Secondary / Estimate.

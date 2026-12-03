@@ -23,7 +23,8 @@ A website where a busy parent enters a ZIP code and picks their stores. It shows
 | 11 | [Legal & compliance](11-legal-and-compliance.md) | Coupon fraud rules, scraping, affiliate disclosure, privacy, food safety |
 | 12 | [Deal scoring & meal-plan logic](12-deal-scoring-meal-plan-logic.md) | Proposed logic for ranking deals and building a weekly plan |
 | 13 | [Open questions & next steps](13-open-questions-next-steps.md) | Decisions the team still needs, including which "local" area |
-| — | [Expert roster](expert-roster.md) | The 27 expert advisors (future agents), their job descriptions, and the 37 skills they share |
+| — | [Expert roster](expert-roster.md) | The 29 agents (27 experts, orchestrator, meta agent), their job descriptions, and the 39 skills they share |
+| — | [How to talk to your experts](how-to-talk-to-your-experts.md) | How to ask one expert or the whole team, with example multi-expert prompts |
 | — | [Sources](sources.md) | Every source used, grouped by topic |
 
 ## How much to trust this

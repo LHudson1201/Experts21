@@ -3,7 +3,7 @@
 This project holds research and a team of Claude Code agents that advise a consultant building a **local couponing and family meal-plan website for busy parents**. Each week the site would turn grocery deals, BOGOs and coupons at a family's own stores into cheap, kid-friendly breakfast, lunch and dinner plans and a shopping list.
 
 There's no application code yet. The project is:
-- `docs/` — research (start at `docs/README.md`) and the team roster (`docs/expert-roster.md`)
+- `docs/` — research (start at `docs/README.md`), the team roster (`docs/expert-roster.md`) and example prompts (`docs/how-to-talk-to-your-experts.md`)
 - `.claude/agents/` — 29 agents: 27 experts, the orchestrator and the meta agent
 - `.claude/skills/` — 39 shared skills; each agent preloads the ones it uses through `skills:` in its frontmatter
 

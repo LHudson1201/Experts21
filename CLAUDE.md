@@ -7,6 +7,8 @@ There's no application code yet. The project is:
 - `.claude/agents/` — 29 agents: 27 experts, the orchestrator and the meta agent
 - `.claude/skills/` — 39 shared skills; each agent preloads the ones it uses through `skills:` in its frontmatter
 - `knowledge/<agent-name>/` — one folder per agent for role-specific documents; each agent reads its folder before answering every question
+- `sdk/` — a Node.js Claude Agent SDK script that asks Rosa (couponing strategist) one question from the command line (`sdk/README.md`)
+- `exports/` — Rosa packaged as a claude.ai skill zip
 
 ## How to use the team
 

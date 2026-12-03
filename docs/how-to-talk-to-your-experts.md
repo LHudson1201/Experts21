@@ -140,4 +140,6 @@ week-by-week outline, a simple budget, and the 3 biggest risks.
 - **Name an expert if you want them included:** "…and make sure legal-counsel reviews it."
 - **Push back:** "The financial analyst and growth marketer disagree on paid ads. Have them settle it and tell me the result."
 - **Check facts that change often:** store policies, app features and prices change. The experts label every fact. Anything marked *Secondary* or *Estimate* is worth checking before you rely on it.
+- **Teach an expert something:** drop a document into its `knowledge/<agent-name>/` folder (for example a decision like "Launch area: Tampa" in `knowledge/orchestrator/` and `knowledge/grocery-retail-analyst/`). The agent reads it before its next answer.
+- **Use first names:** every expert has one (see `agent-brains.md`), and answers start with it. "Ask Eleanor and Frank" won't route by itself, though, so use agent names in prompts.
 - **Grow the team:** if a question doesn't fit anyone, ask the `meta-agent` to add an expert or skill.

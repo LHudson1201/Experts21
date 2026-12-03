@@ -15,6 +15,7 @@ description: What it does and when to use it. (required; Claude delegates on thi
 tools: Read, Glob, Grep, Skill, WebSearch, WebFetch   # allowlist; omit to inherit all
 skills:                          # preloaded in full when run as a subagent (max 32); keep Skill in tools so it can load them when run with --agent
   - skill-name
+model: sonnet                    # opus | sonnet | haiku (see docs/agent-brains.md)
 color: blue                      # red, blue, green, yellow, purple, orange, pink, cyan
 ---
 System prompt in Markdown (the body).
@@ -32,15 +33,18 @@ Concise instructions; keep under 500 lines; move long reference into sibling fil
 Skills with `disable-model-invocation: true` can't be preloaded into agents — don't set it on team skills.
 
 ## Team standards
-- Agent body sections: Role · Focus · Key docs · How you work · Answer format · Stay in your lane. Use the shared answer format in CLAUDE.md.
+- Agent body sections: Intro ("You are **<First name>**, the **<Role>** …") · Your personality · Step 1, every time: read your knowledge folder · Your job · Focus areas · Key research · Your skills · How you work · Answer format · Stay in your lane. Copy an existing agent as the template.
+- **Brain (`model:`):** `opus` for deep strategy, legal and finance judgment; `sonnet` for most specialist work; `haiku` for fast, simple lookups and checklists. Record the choice and the reason in `docs/agent-brains.md`.
+- **Personality:** a first name no other agent uses, a voice and a working style. Personality shapes tone only, never facts, labels, format or caution.
+- **Knowledge folder:** every agent has `knowledge/<agent-name>/README.md` saying what documents belong there (and what doesn't: secrets, personal details, copied coupons, shared research). Add a row to `knowledge/README.md`.
 - Skill body: key facts first, then how to apply, then rules; cite `docs/` files; label Verified/Secondary/Estimate.
 - One skill can serve many agents; prefer extending a shared skill over duplicating content.
 - Every agent has the Skill tool. Advisors get Read, Glob, Grep, Skill, WebSearch, WebFetch; builders also get Write, Edit, Bash.
 
 ## Checklist for any change
-1. Create/edit the file(s).
+1. Create/edit the file(s). New agents also need a `model`, a persona and a knowledge folder (see Team standards).
 2. Wire skills into each agent's `skills:` list; every listed skill must exist.
 3. Update the routing table in `.claude/skills/expert-routing/SKILL.md` and the orchestrator's `tools: Agent(...)` list for new/renamed agents.
-4. Update `docs/expert-roster.md` (roster, skills table, skills by agent) and the counts in `CLAUDE.md`.
+4. Update `docs/expert-roster.md` (roster, skills table, skills by agent), `docs/agent-brains.md`, `knowledge/README.md` and the counts in `CLAUDE.md`.
 5. Run `python3 .claude/skills/agent-skill-authoring/scripts/validate_team.py` and fix every error.
 6. Keep total agents between 10 and 50.

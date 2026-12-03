@@ -6,6 +6,7 @@ There's no application code yet. The project is:
 - `docs/` — research (start at `docs/README.md`), the team roster (`docs/expert-roster.md`) and example prompts (`docs/how-to-talk-to-your-experts.md`)
 - `.claude/agents/` — 29 agents: 27 experts, the orchestrator and the meta agent
 - `.claude/skills/` — 39 shared skills; each agent preloads the ones it uses through `skills:` in its frontmatter
+- `knowledge/<agent-name>/` — one folder per agent for role-specific documents; each agent reads its folder before answering every question
 
 ## How to use the team
 
@@ -36,7 +37,13 @@ Run it with `--agent` when you can. As the main session it spawns experts direct
 | Legal & compliance | `legal-counsel` · `privacy-compliance-officer` |
 | Marketing | `growth-marketing-manager` · `seo-content-marketer` · `social-community-marketer` |
 
-Job descriptions, every skill and the full agent ↔ skill mapping: `docs/expert-roster.md`. Which expert covers which topic: `.claude/skills/expert-routing/SKILL.md`.
+Job descriptions, every skill and the full agent ↔ skill mapping: `docs/expert-roster.md`. Each agent's first name, voice, working style and model: `docs/agent-brains.md`.
+
+## Brains, personalities and knowledge
+
+- **Brains:** each agent's `model:` is set by the kind of thinking it does. **opus** handles deep strategy, legal and finance judgment (orchestrator, meta agent, engagement lead, product manager, solution architect, financial analyst, legal counsel, privacy officer). **haiku** handles fast lookups and checklists (grocery retail analyst, deal curation ops, customer support). **sonnet** handles everyone else. Reasons for each choice: `docs/agent-brains.md`.
+- **Personalities:** every agent has its own first name, voice and working style (Grace the orchestrator, Rosa the couponing strategist, Eleanor the legal counsel, and so on), and starts its answers with its name and role. Personality changes tone only, never facts or caution.
+- **Knowledge folders:** to teach an agent something, add a document to `knowledge/<agent-name>/`, for example an official store policy, a decision, or meeting notes. Name it `YYYY-MM-DD-topic.md` and note the source and date at the top. Each folder's README says what belongs there. Never add secrets, personal details or copied coupons. Shared research still goes in `docs/`. Which expert covers which topic: `.claude/skills/expert-routing/SKILL.md`.
 
 **Tools:** Every agent has the Skill tool, so it can load its skills even when run as the main session with `--agent` (preloading through `skills:` only happens when it runs as a subagent). Advisors can read the project and search the web. Builders (recipe developer, engineers, content editor, SEO) can also write files and run commands. No agent commits or pushes unless asked.
 
@@ -54,7 +61,7 @@ Job descriptions, every skill and the full agent ↔ skill mapping: `docs/expert
 Use the `meta-agent`, or follow `.claude/skills/agent-skill-authoring/SKILL.md` by hand:
 1. Agents: `.claude/agents/<name>.md` (kebab-case `name`, a `description` saying when to use it, `tools`, `skills`). Skills: `.claude/skills/<name>/SKILL.md` (folder name = `name`; the description says what it covers and "Use when …").
 2. Wire skills into agents' `skills:` lists. Add new experts to the expert-routing table and to the orchestrator's `Agent(...)` list.
-3. Update `docs/expert-roster.md` and the counts in this file.
+3. Give new agents a `model`, a persona and a `knowledge/<agent-name>/README.md`. Update `docs/expert-roster.md`, `docs/agent-brains.md`, `knowledge/README.md` and the counts in this file.
 4. Validate:
 
 ```bash

@@ -9,6 +9,8 @@ import os, re, sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", ".."))
 AGENTS = os.path.join(ROOT, ".claude", "agents")
 SKILLS = os.path.join(ROOT, ".claude", "skills")
+MODELS = {"opus", "sonnet", "haiku", "fable", "inherit"}
+KNOWLEDGE = os.path.join(ROOT, "knowledge")
 COLORS = {"red", "blue", "green", "yellow", "purple", "orange", "pink", "cyan"}
 errors, warnings = [], []
 
@@ -52,7 +54,7 @@ for d in sorted(os.listdir(SKILLS)):
     skill_names.add(d)
 
 # agents
-agent_names, used_skills, orch_list = {}, set(), None
+agent_names, used_skills, orch_list, first_names = {}, set(), None, {}
 for f in sorted(os.listdir(AGENTS)):
     if not f.endswith(".md"): continue
     p = os.path.join(AGENTS, f)
@@ -72,9 +74,34 @@ for f in sorted(os.listdir(AGENTS)):
         if s not in skill_names: errors.append(f"agents/{f}: skill '{s}' does not exist")
         used_skills.add(s)
     if not body.strip(): errors.append(f"agents/{f}: empty system prompt")
+    model = fm.get("model")
+    if not model: errors.append(f"agents/{f}: missing model (opus, sonnet or haiku)")
+    elif model not in MODELS and not model.startswith("claude-"): errors.append(f"agents/{f}: unknown model '{model}'")
+    if not os.path.isfile(os.path.join(KNOWLEDGE, name, "README.md")):
+        errors.append(f"agents/{f}: missing knowledge/{name}/README.md")
+    if f"knowledge/{name}/" not in body:
+        errors.append(f"agents/{f}: system prompt must tell the agent to read knowledge/{name}/")
+    m = re.match(r"You are \*\*([A-Z][a-z]+)\*\*", body)
+    if not m: warnings.append(f"agents/{f}: intro should start 'You are **<First name>**'")
+    else:
+        first_names.setdefault(m.group(1), []).append(name)
     if name == "orchestrator":
         m = re.search(r"Agent\(([^)]*)\)", fm.get("tools", ""))
         orch_list = {x.strip() for x in m.group(1).split(",")} if m else set()
+
+for first, owners in sorted(first_names.items()):
+    if len(owners) > 1: errors.append(f"first name '{first}' used by more than one agent: {', '.join(owners)}")
+if os.path.isdir(KNOWLEDGE):
+    for d in sorted(os.listdir(KNOWLEDGE)):
+        if os.path.isdir(os.path.join(KNOWLEDGE, d)) and d not in agent_names:
+            warnings.append(f"knowledge/{d}/ has no matching agent")
+brains = os.path.join(ROOT, "docs", "agent-brains.md")
+if os.path.isfile(brains):
+    bt = open(brains, encoding="utf-8").read()
+    for a in sorted(agent_names):
+        if f"`{a}`" not in bt: warnings.append(f"docs/agent-brains.md does not list '{a}'")
+else:
+    warnings.append("docs/agent-brains.md is missing")
 
 for s in sorted(skill_names - used_skills):
     warnings.append(f"skill '{s}' is not preloaded by any agent")

@@ -24,6 +24,7 @@ A website where a busy parent enters a ZIP code and picks their stores. It shows
 | 12 | [Deal scoring & meal-plan logic](12-deal-scoring-meal-plan-logic.md) | Proposed logic for ranking deals and building a weekly plan |
 | 13 | [Open questions & next steps](13-open-questions-next-steps.md) | Decisions the team still needs, including which "local" area |
 | — | [Expert roster](expert-roster.md) | The 29 agents (27 experts, orchestrator, meta agent), their job descriptions, and the 39 skills they share |
+| — | [Agent brains & personalities](agent-brains.md) | Each agent's model (opus/sonnet/haiku) and why, plus its first name, voice and working style |
 | — | [How to talk to your experts](how-to-talk-to-your-experts.md) | How to ask one expert or the whole team, with example multi-expert prompts |
 | — | [Sources](sources.md) | Every source used, grouped by topic |
 

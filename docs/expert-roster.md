@@ -188,4 +188,5 @@ Who a consultant on this project should have on the advisory team, and the skill
 
 - **Start small if needed:** for an early advisory phase, the core is `engagement-lead`, `product-manager`, `couponing-strategist`, `grocery-retail-analyst`, `meal-planning-expert`, `budget-recipe-developer`, `solution-architect`, `data-scientist`, `financial-analyst` and `legal-counsel`.
 - **Launch area changes the experts' knowledge, not the roster.** Once the launch metro is chosen ([13](13-open-questions-next-steps.md)), update the store facts in `coupon-stacking-rules`, `weekly-ad-cycles` and `deal-curation-workflow`.
+- **Brains, names and knowledge:** each agent's model, first name, voice and working style are in [agent-brains.md](agent-brains.md); each agent reads its `knowledge/<agent-name>/` folder before answering.
 - **Changing the team:** ask the `meta-agent`; it follows the checklist in `.claude/skills/agent-skill-authoring/SKILL.md` and keeps this file in sync.

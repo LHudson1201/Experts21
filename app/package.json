@@ -1,0 +1,25 @@
+{
+  "name": "deal-to-dinner",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Phone app (PWA) that reads your grocery stores' weekly ads and turns the sale items into family recipe ideas. Claude API calls run in Netlify Functions.",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "gen": "node scripts/build-prompts.mjs",
+    "predev": "npm run gen",
+    "dev": "vite",
+    "prebuild": "npm run gen",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.16.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-react": "^6.3.1",
+    "vite": "^8.4.1"
+  }
+}

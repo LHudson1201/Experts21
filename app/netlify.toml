@@ -1,0 +1,35 @@
+# Netlify settings for Deal to Dinner (app/).
+# Create a separate Netlify site for this app and set its Base directory to `app`
+# (see app/README.md). Netlify then reads this file instead of the root netlify.toml,
+# which builds the experts web app. Paths below are relative to app/.
+
+[build]
+  command = "npm run build"   # builds server prompts from ../.claude/skills, then vite build
+  publish = "dist"
+  functions = "netlify/functions"
+
+[build.environment]
+  NODE_VERSION = "22"
+
+[functions]
+  node_bundler = "esbuild"
+
+[[headers]]
+  for = "/*"
+  [headers.values]
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"
+    X-Frame-Options = "DENY"
+    X-Robots-Tag = "noindex"
+    Permissions-Policy = "geolocation=(), microphone=()"
+
+# The service worker must always be re-checked so app updates reach phones.
+[[headers]]
+  for = "/sw.js"
+  [headers.values]
+    Cache-Control = "no-cache"
+
+[[headers]]
+  for = "/manifest.webmanifest"
+  [headers.values]
+    Content-Type = "application/manifest+json"

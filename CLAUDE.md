@@ -10,6 +10,7 @@ There's no application code for the product yet. The project is:
 - `sdk/` — a Node.js Claude Agent SDK script that asks Rosa (couponing strategist) one question from the command line (`sdk/README.md`)
 - `exports/` — Rosa packaged as a claude.ai skill zip
 - `web/` — a React web app for chatting with any agent or the whole team (through the orchestrator), deployed on Netlify with the Claude API called from a Netlify Function; `netlify.toml` at the root builds it (`web/README.md`)
+- `app/` — Deal to Dinner, an installable phone app (PWA for Android and iPhone) that reads screenshots of local weekly ads (Publix, ALDI, Winn-Dixie) and suggests recipes using the sale items; a second Netlify site with base directory `app` (`app/README.md`)
 
 ## How to use the team
 
